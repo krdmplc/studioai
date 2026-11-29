@@ -1,0 +1,3 @@
+# One environment for the whole repo: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+-r reaper/requirements.txt
+-r audio-test/requirements.txt

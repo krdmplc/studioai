@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Audio and other band data live in Dropbox, never in git
+*.wav
+*.mp3
+*.aiff
+*.aif
+*.flac
+*.ogg
+*.m4a
+*.mid
+*.gp
+*.gpx
+*.rpp
+*.rpp-bak
+*.reapeaks
+
+# Secrets
+.env
+*.key
+
+# Band folders are symlinks into Dropbox (see machines/<machine>.md)
+bands/
+
+# OS
+.DS_Store
