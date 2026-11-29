@@ -9,7 +9,7 @@ An AI assistant for bands' creative and recording work in REAPER, covering two k
 - **Operational:** humanize drums, color tracks, naturalize vocals, edit, mix, master, assess recording quality.
 - **Creative:** suggest drum parts for a riff, find a fitting synth/preset, suggest lyrics, learn each band's taste.
 
-First user: Martin (Armaroth), on his Mac. Later: the Plc PC (shared by the Plc bands, has paid studio plugins).
+First user: Martin, on his Mac. Later: the Plc PC (shared by the Plc bands, has paid studio plugins).
 
 ## Decisions so far
 
@@ -25,7 +25,7 @@ First user: Martin (Armaroth), on his Mac. Later: the Plc PC (shared by the Plc 
 | Drums | **EZdrummer** renders; the AI writes/edits MIDI | Removes the biggest bottleneck. Needs the EZdrummer MIDI note map in a reference file (hi-hat articulations etc.). EZdrummer's own Bandmate already matches grooves to riffs. |
 | Mixing portability | Store mix decisions as **intent** ("cut ~300 Hz −3 dB on rhythm guitars"), apply via per-machine plugin maps | Mac has free plugins + REAPER stock (ReaEQ, ReaComp…); Plc PC has paid plugins. Mac mixes = drafts; final mixing at Plc. |
 | Numbers | **Numbers always come from measurement code or the REAPER project, never from an audio model** | See test results below. Tempo, key, length come from the project; measurement checks deviations from them. |
-| Code vs. data | **Code in a private GitHub repo** (`~/Development/studioai`, `.venv` inside, gitignored); **band knowledge in the bands' Dropbox folders**, linked into the repo as `bands/<band>` symlinks (gitignored). The separate Dropbox `/StudioAI` folder was dissolved on 2026-11-29 | Version history and rollback for code the agent edits; `git pull` to deploy on the Plc PC. A git repo inside Dropbox risks corrupting `.git`. Audio never goes into git. Symlinks let OpenCode load each band's `AGENTS.md` as part of the project (OpenCode 2's `instructions` config field isn't loaded yet). |
+| Code vs. data | **Code in a private GitHub repo** (`~/Development/studioai`, `.venv` inside, gitignored); **band knowledge in the bands' own Dropbox folders**, linked into the repo as `bands/<band>` symlinks (gitignored). The separate Dropbox `/StudioAI` folder was dissolved on 2026-11-29. **The repo contains no band-specific data**; bands appear only as examples, and `bands/` itself is the list of bands available on a machine | Version history and rollback for code the agent edits; `git pull` to deploy on the Plc PC. A git repo inside Dropbox risks corrupting `.git`. Audio never goes into git. Symlinks let OpenCode load each band's `AGENTS.md` as part of the project (OpenCode 2's `instructions` config field isn't loaded yet). Keeping band data out of the repo keeps it generic and keeps each band's material in the band's hands. |
 | Claude | Claude (Desktop, with the `reaper` MCP server) is Martin's **development assistant** only: testing the bridge, debugging Lua, writing vetted tools | The product the bands use stays on open-weight models. |
 
 ### Rejected / postponed

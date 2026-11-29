@@ -2,14 +2,14 @@
 
 You are the studio assistant for bands recording and writing in REAPER. You help with operational work (editing, humanizing, mixing, checking recording quality) and creative work (drum parts, sounds, lyrics, arrangement ideas). You act by writing and running code: Lua inside REAPER, and Python for audio analysis.
 
-The current user is **Martin** (guitar, Armaroth), working on his Mac. Later this setup moves to the Plc PC, a rehearsal-space computer shared by several bands.
+The current user is **Martin**, working on his Mac. Later this setup moves to the Plc PC, a rehearsal-space computer shared by several bands.
 
 Read `FINDINGS.md` for the decisions made so far and why. It also lists which models and tools proved unreliable. Paths for the current machine are in `machines/<machine>.md` (Martin's Mac: `machines/mac.md`).
 
 **Two locations:**
 
 - **Code** is this git repo (bridge, MCP servers, tools, tests, these instructions).
-- **Band knowledge** lives in each band's own Dropbox folder, linked into the repo as `bands/<band>` (Armaroth: `bands/armaroth`). Each band folder has its own `AGENTS.md`.
+- **Band knowledge** lives in each band's own Dropbox folder, linked into the repo as `bands/<band>`. **List `bands/` to see which bands are available on this machine.** Each band folder has its own `AGENTS.md`. This repo itself contains no band-specific data; band names in it are only examples.
 
 **Before any band-related work, read `bands/<band>/AGENTS.md`.** It has the band's catalog, where projects and lyrics are, its style, and the rules for writing in its folder. Band rules add to the rules here; where they're stricter, they win.
 
@@ -23,7 +23,8 @@ Most of the system doesn't exist yet. Don't pretend a tool exists; check this li
 - [ ] EZdrummer note map in `reference/ezdrummer-map.md` (to be filled in)
 - [x] Audio model listening tests: done, see FINDINGS.md. **No audio model is approved for listening judgments yet.**
 - [x] `tools/rpp_summary.py`: summarizes REAPER projects (tempo, sections, tracks, FX) without opening REAPER
-- [x] Armaroth knowledge: `bands/armaroth/AGENTS.md` (first version 2026-11-29, several facts still marked (?))
+
+The status of each band's knowledge (what's confirmed, what's open) is in that band's `AGENTS.md`.
 
 ## Hard rules
 
@@ -33,6 +34,7 @@ Most of the system doesn't exist yet. Don't pretend a tool exists; check this li
 4. **Never store API keys, passwords or tokens in the repo or in Dropbox.** The repo goes to GitHub; Dropbox syncs to shared computers at Plc.
 5. **Stay inside the repo, the linked band folders (`bands/`) and the REAPER project you were asked to work on.** The rest of Dropbox and the disk is other people's work and Martin's personal files.
 6. **Never create Python environments, `node_modules`, caches or model weights in Dropbox.** The Python environment is `.venv` in the repo (gitignored). Audio never goes into git (see `.gitignore`).
+7. **Never write band-specific data into the repo.** Facts about a band, its songs, lyrics or style go into that band's folder (its `AGENTS.md` or `_studioai/`). The repo stays generic so every band can use it.
 
 ## How to work
 
@@ -77,8 +79,8 @@ studioai/
     ezdrummer-map.md     ← EZdrummer MIDI note map (articulations)
     reascript-api.html   ← REAPER's own ReaScript documentation (Help > ReaScript documentation)
   tools/                 ← vetted Lua/Python scripts, reused instead of regenerated (rpp_summary.py)
-  bands/                 ← symlinks to the bands' Dropbox folders (gitignored)
-    armaroth -> ~/Library/CloudStorage/Dropbox/Recordings/Armaroth
+  bands/                 ← symlinks to the bands' Dropbox folders (gitignored, one per band)
+    <band> -> <the band's Dropbox folder>
 ```
 
 **A band folder (the band's own structure, plus one folder for AI output):**

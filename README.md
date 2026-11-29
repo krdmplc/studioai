@@ -20,7 +20,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-1. **Band links:** `mkdir -p bands && ln -s ~/Library/CloudStorage/Dropbox/Recordings/Armaroth bands/armaroth` (see `machines/mac.md`).
+1. **Band links:** for each band, `mkdir -p bands && ln -s "<path to the band's Dropbox folder>" bands/<band>` (see `machines/mac.md`).
 2. **REAPER:** Actions > Show action list > New action > Load ReaScript > `reaper/studioai_bridge.lua` > Run. The console shows "StudioAI bridge running".
 3. **OpenCode:** register the MCP server globally (paths are machine-specific):
    ```bash

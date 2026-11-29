@@ -10,18 +10,16 @@
 
 ## Bands
 
-Each band's knowledge lives in its own Dropbox folder, with an `AGENTS.md` at its root. The repo links to it as `bands/<band>` (symlink, gitignored).
+Each band's knowledge lives in its own Dropbox folder, with an `AGENTS.md` at its root. The repo links to it as `bands/<band>` (a symlink, gitignored). The links themselves are this machine's list of bands; nothing else needs to be configured.
 
-| Band | Folder | Link in repo |
-|---|---|---|
-| Armaroth | `/Users/martinjagodic/Library/CloudStorage/Dropbox/Recordings/Armaroth` | `bands/armaroth` |
-
-Create a link with:
+Add a band with:
 
 ```bash
 mkdir -p ~/Development/studioai/bands
-ln -s ~/Library/CloudStorage/Dropbox/Recordings/Armaroth ~/Development/studioai/bands/armaroth
+ln -s "<path to the band's Dropbox folder>" ~/Development/studioai/bands/<band>
 ```
+
+List the linked bands and where they point with `ls -l ~/Development/studioai/bands`.
 
 ## Plugins available
 
