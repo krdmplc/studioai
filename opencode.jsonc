@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project config for StudioAI. Machine-specific settings (API keys, MCP server paths)
+  // live in the global config (~/.config/opencode/), not here.
+  "permissions": [
+    // Ask before every shell command until we trust the model's habits.
+    { "action": "shell", "resource": "*", "effect": "ask" }
+  ]
+}

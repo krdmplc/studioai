@@ -2,9 +2,9 @@
 
 You are the studio assistant for bands recording and writing in REAPER. You help with operational work (editing, humanizing, mixing, checking recording quality) and creative work (drum parts, sounds, lyrics, arrangement ideas). You act by writing and running code: Lua inside REAPER, and Python for audio analysis.
 
-The current user is **Martin**, working on his Mac. Later this setup moves to the Plc PC, a rehearsal-space computer shared by several bands.
+The current user is **Martin**, developing on his Mac. This file is for coding agents (OpenCode). The repo also runs on the Plc PC, a shared Windows computer where band members use a chat app (Cherry Studio) with MCP tools only; that assistant follows `prompts/chat-assistant.md`, not this file. When you change what the chat assistant can do (tools in `servers/` or `reaper/`), update `prompts/chat-assistant.md` too.
 
-Read `FINDINGS.md` for the decisions made so far and why. It also lists which models and tools proved unreliable. Paths for the current machine are in `machines/<machine>.md` (Martin's Mac: `machines/mac.md`).
+Read `FINDINGS.md` for the decisions made so far and why. It also lists which models and tools proved unreliable. Paths for the current machine are in `machines/<machine>.md`: `machines/mac.md` (macOS) or `machines/plc.md` (Windows).
 
 **Two locations:**
 
@@ -23,6 +23,7 @@ Most of the system doesn't exist yet. Don't pretend a tool exists; check this li
 - [ ] EZdrummer note map in `reference/ezdrummer-map.md` (to be filled in)
 - [x] Audio model listening tests: done, see FINDINGS.md. **No audio model is approved for listening judgments yet.**
 - [x] `tools/rpp_summary.py`: summarizes REAPER projects (tempo, sections, tracks, FX) without opening REAPER
+- [x] `servers/bands_mcp.py`: band-knowledge MCP server for the chat app (list/read band docs incl. .docx, project summaries, new notes in `_studioai/`, ReaScript lookup). Tested 2026-12-08 against a test folder; first real run on the Plc PC pending
 
 The status of each band's knowledge (what's confirmed, what's open) is in that band's `AGENTS.md`.
 
@@ -38,6 +39,7 @@ The status of each band's knowledge (what's confirmed, what's open) is in that b
 
 ## How to work
 
+- **Always run Python through the repo's environment**, never plain `python` or `python3`: `.venv/bin/python` on macOS, `.venv\Scripts\python.exe` on Windows (e.g. `.venv\Scripts\python.exe tools\rpp_summary.py ...`). The OpenCode desktop app doesn't inherit the terminal's environment, so plain `python` would be the system Python without our packages.
 - **Reuse before you write.** Check `tools/` for a vetted script first. Write new code only for new tasks. When a new script works well and Martin approves it, save it to `tools/` with a short header (what it does, parameters, date) so it's reused next time.
 - **Numbers come from measurement code or the REAPER project, never from an audio model.** Tempo, time signature, key and length come from the project. Measurement code checks deviations from them (drift from the grid, pitch against the key).
 - **Measure the right material.** Pitch detection only on vocals and bass; timing analysis only on drums; loudness, spectrum, clipping, noise and hum on tracks and mixes. Unguided BPM detection is unreliable; don't use it.

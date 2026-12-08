@@ -2,8 +2,8 @@
 
 | What | Path |
 |---|---|
-| Code (this repo) | `/Users/martinjagodic/Development/studioai` |
-| Python environment | `/Users/martinjagodic/Development/studioai/.venv` (gitignored) |
+| Code (this repo) | `/Users/martinjagodic/Development/krdm/studioai` |
+| Python environment | `/Users/martinjagodic/Development/krdm/studioai/.venv` (gitignored) |
 | Test audio for audio-model evals | `audio-test/audio/` in the repo (gitignored, local only) |
 | REAPER resource folder | `/Users/martinjagodic/Library/Application Support/REAPER` |
 | Bridge exchange folder | `/Users/martinjagodic/Library/Application Support/REAPER/StudioAI-bridge` |
